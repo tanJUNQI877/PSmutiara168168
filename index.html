@@ -1,40 +1,582 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Secret Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PS Mutiara — Trusted printers, office equipment, and supplies. Professional solutions for your business.">
+  <meta property="og:title" content="PS Mutiara | Printers & Office Solutions">
+  <meta property="og:description" content="Trusted printers, copiers, barcode scanners, and office supplies in Penang.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.jpeg">
+  <title>PS Mutiara | Printers &amp; Office Solutions</title>
+  <link rel="icon" href="favicon.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="PS Mutiara home">
+        <img src="logo.jpeg" alt="PS Mutiara" class="brand-logo">
+      </a>
 
-    <div id="login">
-        <h2>Enter Password to Continue</h2>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span>
+      </button>
 
-        <input type="password" id="password" placeholder="Enter Password">
-
-        <button onclick="checkPassword()">Unlock</button>
-
-        <p id="error" style="color:red;"></p>
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <div class="nav-actions">
+          <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="dialog" aria-label="Change language">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+            </svg>
+            <span id="lang-trigger-label">EN</span>
+          </button>
+        </div>
+      </nav>
     </div>
+  </header>
 
-    <div id="content" style="display:none;">
-        My name is 姐姐，我不喜欢冲凉
-        <br>
-        <br>
-        谢谢
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero hero-full" aria-label="Introduction">
+      <div class="hero-carousel hero-carousel-full" id="hero-carousel">
+        <div class="hero-slide is-active">
+          <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=1800&auto=format&fit=crop" alt="Office printer solution" loading="eager" fetchpriority="high">
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1800&auto=format&fit=crop" alt="Business office equipment" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1800&auto=format&fit=crop" alt="Modern office workspace" loading="lazy">
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?q=80&w=1800&auto=format&fit=crop" alt="Warehouse and barcode operations" loading="lazy">
+        </div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content-overlay">
+        <div class="hero-copy hero-copy-overlay">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            Printers &amp; office solutions
+          </p>
+          <h1 class="hero-title">
+            Work faster.
+            <span class="hero-title-soft">Print smarter.</span>
+          </h1>
+          <p class="hero-lead">
+            Get the right printer, scanner, and supplies for your business.
+            PS Mutiara helps you choose reliable equipment that keeps your work moving.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">
+              View Products
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost hero-ghost-light" href="#contact">Get a Quote</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-num">Efficient</span>
+              <span class="trust-label">Built for daily business use</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-num">Reliable</span>
+              <span class="trust-label">Trusted products &amp; genuine supplies</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <span class="trust-num">Supported</span>
+              <span class="trust-label">Advice before &amp; after sales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-carousel-dots hero-carousel-dots-overlay" id="hero-carousel-dots" aria-label="Hero slides">
+        <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+      </div>
+
+      <a class="scroll-hint" href="#products" aria-label="Scroll to products section">
+        <span class="scroll-hint-line"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- Products -->
+    <section class="section section-products" id="products" aria-label="Products">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Our collection</p>
+            <h2 class="section-title">Products made for <span class="text-accent">real work.</span></h2>
+            <p class="section-lead section-lead-left">Browse our selection. Reach out to us for availability and enquiries.</p>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <form class="shop-search-wrap" id="shop-search-form" action="search.html" method="get">
+            <svg class="shop-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="product-search" name="q" class="shop-search" type="search" placeholder="Search products..." aria-label="Search products">
+            <button type="submit" class="shop-search-btn">Search</button>
+          </form>
+          <div class="shop-toolbar-right">
+            <span class="shop-count" id="product-count">0 products</span>
+            <select id="product-sort" class="shop-sort" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name: A-Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" aria-label="Product filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="printers" type="button">Printers</button>
+          <button class="filter-btn" data-filter="copiers" type="button">Copiers</button>
+          <button class="filter-btn" data-filter="scanners" type="button">Scanners</button>
+          <button class="filter-btn" data-filter="supplies" type="button">Supplies</button>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <!-- Products rendered by app.js -->
+        </div>
+
+        <p class="products-note" id="products-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="vertical-align:-2px; flex-shrink:0;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>Looking for something specific? <a class="inline-link" href="#contact">Contact us</a> and we’ll be happy to assist.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- About / Values -->
+    <section class="section section-about" id="about" aria-label="About PS Mutiara">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About us</p>
+            <h2 class="section-title">A name built on <span class="text-accent">reliability.</span></h2>
+          </div>
+          <p class="section-lead">
+            PS Mutiara is committed to providing quality products with honest service. 
+            We believe the right materials make all the difference &mdash; for your home, your business, and your peace of mind.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg>
+            </div>
+            <h3 class="value-title">Premium Quality</h3>
+            <p class="value-text">Every product is chosen with care, so you get lasting value you can depend on.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/></svg>
+            </div>
+            <h3 class="value-title">Trusted Service</h3>
+            <p class="value-text">Honest advice and dependable support, from first enquiry to final delivery.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+            </div>
+            <h3 class="value-title">Wide Selection</h3>
+            <p class="value-text">A curated range of essentials, making it easy to find what your project needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature / Banner -->
+    <section class="section banner" aria-label="Commitment">
+      <div class="container banner-inner">
+        <div class="banner-content">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line" aria-hidden="true"></span>Our promise</p>
+          <h2 class="banner-title">The right choice,<br>every time.</h2>
+          <p class="banner-text">We take pride in offering products that meet high standards &mdash; so you can build with confidence.</p>
+          <a class="btn btn-primary btn-light" href="#contact">Speak with us</a>
+        </div>
+        <div class="banner-stats">
+          <div class="banner-stat">
+            <p class="banner-stat-num">Quality</p>
+            <p class="banner-stat-label">First, always</p>
+          </div>
+          <div class="banner-stat">
+            <p class="banner-stat-num">Service</p>
+            <p class="banner-stat-label">You can rely on</p>
+          </div>
+          <div class="banner-stat">
+            <p class="banner-stat-num">Value</p>
+            <p class="banner-stat-label">That lasts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-faq" id="faq" aria-label="FAQ">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FAQ</p>
+          <h2 class="section-title">Common <span class="text-accent">questions.</span></h2>
+          <p class="section-lead section-lead-left">Quick answers to help you choose the right product.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Do you sell printers, copiers, and barcode scanners?</summary><p>Yes. We provide printers, copiers, barcode scanners, and related office solutions. Contact us for the model that fits your needs.</p></details>
+          <details class="faq-item"><summary>Can I ask for a quotation?</summary><p>Yes. You can send us an enquiry through the contact form or WhatsApp, and we will recommend the right option for your business.</p></details>
+          <details class="faq-item"><summary>Do you provide genuine ink and toner?</summary><p>Yes. We supply genuine ink and toner to help maintain print quality and machine performance.</p></details>
+          <details class="faq-item"><summary>How do I contact PS Mutiara?</summary><p>You can use WhatsApp, call our office number, or visit us at Menara Boustead, Penang.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact" aria-label="Contact">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Get in touch</p>
+          <h2 class="section-title">Let's find what <span class="text-accent">you need.</span></h2>
+          <p class="section-lead section-lead-left">
+            Have a question or looking for a product? Send us a message or reach out directly. We're here to help.
+          </p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12.81 19.8 19.8 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.9z"/></svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Phone / WhatsApp</p>
+                <p class="contact-detail-value"><a href="https://wa.me/60124989298" class="contact-link" id="contact-phone" target="_blank" rel="noopener">012-498 9298 (WhatsApp)</a></p>
+                <p class="contact-detail-value" style="margin-top:6px;"><a href="tel:+6042226886" class="contact-link">04-222 6886 (Office)</a></p>
+                <p class="contact-detail-value" style="margin-top:6px;"><a href="tel:+6042561237" class="contact-link" style="color:#6e6e73;">04-256 1237 (Not often used)</a></p>
+                <p class="contact-detail-hint">Tap to call or message us</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Email / Website</p>
+                <p class="contact-detail-value"><a class="contact-link" id="contact-email" href="mailto:info@psmutiara.com.my">info@psmutiara.com.my</a></p>
+                <p class="contact-detail-hint"><a class="contact-link" href="https://www.psmutiara.com.my" target="_blank" rel="noopener" id="contact-website">www.psmutiara.com.my</a></p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Business hours</p>
+                <p class="contact-detail-value" id="contact-hours">7:45 AM – 5:30 PM</p>
+                <p class="contact-detail-hint" id="contact-hours-hint">Monday to Saturday</p>
+              </div>
+            </div>
+            <div class="contact-detail contact-detail-location">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="contact-detail-label">Location</p>
+                <p class="contact-detail-value" id="contact-address">Unit 1.01, Ground Floor, Menara Boustead, 39, Jalan Sultan Ahmad Shah, 10050 Georgetown, Penang, Malaysia</p>
+                <p class="contact-detail-hint"><a class="contact-link" href="https://www.google.com/maps/search/?api=1&query=Unit+1.01+Ground+Floor+Menara+Boustead+39+Jalan+Sultan+Ahmad+Shah+10050+Georgetown+Penang+Malaysia" target="_blank" rel="noopener">Open in Google Maps</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-card" aria-label="Map">
+            <iframe
+              title="PS Mutiara location"
+              width="100%"
+              height="520"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen=""
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.951399989482!2d100.32377190893511!3d5.424355231513873!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304ac3a238955555%3A0x5e5fddf74498bccb!2sUnit%201.01%2C%20Ground%20Floor%2C%20Menara%20Boustead%2C%2039%2C%20Jln%20Sultan%20Ahmad%20Shah%2C%20George%20Town%2C%2010050%20George%20Town%2C%20Pulau%20Pinang!5e0!3m2!1sen!2smy!4v1798256831006!5m2!1sen!2smy">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form class="enquiry-form" id="enquiry-form" novalidate>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Your name</span>
+                <input class="field-input" type="text" name="name" id="f-name" placeholder="Full name" autocomplete="name" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Phone number</span>
+                <input class="field-input" type="tel" name="phone" id="f-phone" placeholder="e.g. 012-345 6789" autocomplete="tel">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Product / enquiry</span>
+              <input class="field-input" type="text" name="subject" id="f-subject" placeholder="What are you looking for?">
+            </label>
+            <label class="field">
+              <span class="field-label">Message</span>
+              <textarea class="field-input field-textarea" name="message" id="f-message" rows="5" placeholder="Tell us more about what you need..." required></textarea>
+            </label>
+            <p class="form-note">This will open your WhatsApp with the message ready to send.</p>
+            <button type="submit" class="btn btn-primary btn-full">
+              Send enquiry
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-brand-name">
+            <img src="blackfooter.jpeg" alt="PS Mutiara" class="brand-logo brand-logo-footer">
+          </div>
+          <p class="footer-tagline">Quality products. Trusted service.<br>Built for what matters.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Navigation</p>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Contact</p>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/60124989298" id="footer-phone" target="_blank" rel="noopener">012-498 9298 (WhatsApp)</a></li>
+            <li><a href="tel:+6042226886">04-222 6886 (Office)</a></li>
+            <li><a href="https://www.psmutiara.com.my" target="_blank" rel="noopener">www.psmutiara.com.my</a></li>
+            <li><a href="https://www.facebook.com/ps.mutiara" target="_blank" rel="noopener">Facebook: ps.mutiara</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Visit us</p>
+          <p class="footer-muted footer-promise" id="footer-address" style="color:#f0ede8; font-weight:600; line-height:1.9;">Unit 1.01, Ground Floor, Menara Boustead, 39, Jalan Sultan Ahmad Shah, 10050 Georgetown, Penang, Malaysia</p>
+          <p class="footer-muted" style="margin-top:12px;" id="footer-hours">7:45 AM – 5:30 PM</p>
+          <p style="margin-top:12px;"><a href="mailto:info@psmutiara.com.my" id="footer-email" style="color:#d6c08a; text-decoration:underline; text-underline-offset:3px;">info@psmutiara.com.my</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="footer-year"></span> PS Mutiara. All rights reserved.</p>
+        <button class="footer-admin-link" id="footer-admin" type="button">Admin login</button>
+      </div>
     </div>
+  </footer>
 
-    <script>
-        function checkPassword() {
-            var password = document.getElementById("password").value;
+  <!-- Language Modal -->
+  <div class="modal lang-modal" id="lang-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lang-modal-title">
+    <div class="modal-backdrop" id="lang-backdrop"></div>
+    <div class="modal-panel lang-panel">
+      <button class="modal-close lang-close" id="lang-close" type="button" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lang-modal-top">
+        <p class="modal-eyebrow lang-eyebrow">PS Mutiara</p>
+        <div class="lang-countdown-wrap" id="lang-countdown-wrap">
+          <span class="lang-countdown-label" id="lang-countdown-label">Closing in</span>
+          <span class="lang-countdown-num" id="lang-countdown-num">5</span>
+        </div>
+      </div>
+      <h2 class="lang-title" id="lang-modal-title">Choose your language</h2>
+      <p class="lang-sub" id="lang-modal-sub">Select the language you prefer.</p>
 
-            if (password === "opikangsai") {
-                document.getElementById("login").style.display = "none";
-                document.getElementById("content").style.display = "block";
-            } else {
-                document.getElementById("error").innerText = "Incorrect password! Try again.";
-            }
-        }
-    </script>
+      <div class="lang-choices">
+        <button class="lang-circle" type="button" data-lang="en">
+          <span class="lang-circle-code">EN</span>
+          <span class="lang-circle-name">English</span>
+        </button>
+        <button class="lang-circle" type="button" data-lang="zh">
+          <span class="lang-circle-code">中</span>
+          <span class="lang-circle-name">中文</span>
+        </button>
+        <button class="lang-circle" type="button" data-lang="ms">
+          <span class="lang-circle-code">BM</span>
+          <span class="lang-circle-name">Bahasa Melayu</span>
+        </button>
+      </div>
+      <p class="lang-auto-note" id="lang-auto-note">Auto-selected based on your browser language.</p>
+    </div>
+  </div>
 
+  <!-- Product Detail Modal -->
+  <div class="modal product-modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="product-modal-title">
+    <div class="modal-backdrop" id="product-backdrop"></div>
+    <div class="modal-panel product-panel">
+      <div class="product-modal-head">
+        <div>
+          <p class="modal-eyebrow" id="product-modal-category">Product</p>
+          <h2 class="modal-title product-modal-title" id="product-modal-title">Product name</h2>
+        </div>
+        <button class="modal-close" id="product-close" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="product-detail-layout">
+        <div class="product-gallery">
+          <div class="gallery-main" id="gallery-main">
+            <!-- main media injected by JS -->
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-counter" id="gallery-counter">1 / 1</span>
+            <span class="gallery-label" id="gallery-label"></span>
+          </div>
+          <div class="gallery-thumbs" id="gallery-thumbs">
+            <!-- thumbnails injected by JS -->
+          </div>
+          <p class="gallery-admin-hint" id="gallery-admin-hint" hidden>Admin: use arrows to reorder media. Videos are shown first by default.</p>
+        </div>
+
+        <div class="product-detail-info">
+          <p class="product-detail-desc" id="product-modal-desc"></p>
+          <div class="product-detail-block">
+            <p class="product-detail-block-title" id="product-specs-title">Specifications</p>
+            <ul class="product-specs" id="product-modal-specs"></ul>
+          </div>
+          <div class="product-detail-price-row">
+            <div>
+              <p class="price-label" id="product-modal-price-label">Price</p>
+              <div class="product-modal-price" id="product-modal-price"></div>
+            </div>
+            <button class="btn btn-primary" id="product-modal-enquire" type="button">Enquire</button>
+          </div>
+          <p class="product-trust-note" id="product-trust-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="vertical-align:-2px; flex-shrink:0;"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-5"/></svg>
+            <span id="product-trust-note-text">Genuine products and professional support from PS Mutiara.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="admin-modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel admin-shell">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">PS Mutiara</p>
+          <h2 class="modal-title" id="admin-modal-title">Admin access</h2>
+          <p class="modal-sub" id="admin-modal-sub">Log in to view and manage product prices.</p>
+        </div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div id="admin-login-view">
+        <label class="field">
+          <span class="field-label">Password</span>
+          <div class="password-wrap">
+            <input class="field-input" type="password" id="admin-password" placeholder="Enter admin password" autocomplete="current-password">
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" id="eye-icon"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <p class="form-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-full" id="admin-login-btn" type="button">Log in</button>
+      </div>
+
+      <div id="admin-panel-view" class="admin-panel-view" hidden>
+        <div class="admin-welcome">
+          <div class="admin-welcome-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <p class="admin-welcome-title">You are logged in</p>
+            <p class="admin-welcome-text">Prices are now visible. You can edit prices and business info below &mdash; changes are saved on this device.</p>
+          </div>
+        </div>
+
+        <p class="admin-section-title">Product Prices</p>
+        <div class="admin-price-list" id="admin-price-list">
+          <!-- Price editors rendered by JS -->
+        </div>
+        <div class="admin-panel-actions">
+          <button class="btn btn-primary" id="admin-save-btn" type="button">Save prices</button>
+        </div>
+        <p class="form-feedback" id="admin-save-feedback" role="status" aria-live="polite"></p>
+
+        <div class="admin-divider"></div>
+        <p class="admin-section-title">Hero Images (4 slides)</p>
+        <p class="admin-note" style="margin-top:0; border-top:0; padding-top:0; margin-bottom:14px;">Upload 4 homepage hero images. They will auto-scroll on the website.</p>
+        <div class="admin-hero-grid">
+          <label class="field"><span class="field-label">Hero 1</span><input class="field-input" type="file" accept="image/*" data-hero-upload="0"></label>
+          <label class="field"><span class="field-label">Hero 2</span><input class="field-input" type="file" accept="image/*" data-hero-upload="1"></label>
+          <label class="field"><span class="field-label">Hero 3</span><input class="field-input" type="file" accept="image/*" data-hero-upload="2"></label>
+          <label class="field"><span class="field-label">Hero 4</span><input class="field-input" type="file" accept="image/*" data-hero-upload="3"></label>
+        </div>
+        <p class="form-feedback" id="admin-hero-feedback" role="status" aria-live="polite"></p>
+
+        <div class="admin-divider"></div>
+        <p class="admin-section-title">Product Manager</p>
+        <p class="admin-note" style="margin-top:0; border-top:0; padding-top:0; margin-bottom:14px;">Add, edit, or delete products. Upload photo, set name/category/price/description. Saved on this device.</p>
+        <div class="admin-panel-actions" style="margin-bottom:14px;">
+          <button class="btn btn-primary" id="admin-add-product" type="button">Add Product</button>
+          <button class="btn btn-ghost-dark" id="admin-reset-products" type="button">Reset to Default Products</button>
+        </div>
+        <div id="admin-products-list" class="admin-products-list"></div>
+        <p class="form-feedback" id="admin-products-feedback" role="status" aria-live="polite"></p>
+
+        <div class="admin-divider"></div>
+        <p class="admin-section-title">Business Info</p>
+        <div class="admin-settings-grid">
+          <label class="field"><span class="field-label">WhatsApp number (6012...)</span><input class="field-input" id="set-whatsapp" type="text"></label>
+          <label class="field"><span class="field-label">Office number</span><input class="field-input" id="set-office" type="text"></label>
+          <label class="field"><span class="field-label">Other number (not often used)</span><input class="field-input" id="set-other" type="text"></label>
+          <label class="field"><span class="field-label">Email</span><input class="field-input" id="set-email" type="text"></label>
+          <label class="field"><span class="field-label">Website</span><input class="field-input" id="set-website" type="text"></label>
+          <label class="field"><span class="field-label">Facebook link</span><input class="field-input" id="set-facebook" type="text"></label>
+          <label class="field field-full"><span class="field-label">Address</span><textarea class="field-input field-textarea" id="set-address" rows="3"></textarea></label>
+          <label class="field"><span class="field-label">Business hours</span><input class="field-input" id="set-hours" type="text"></label>
+          <label class="field"><span class="field-label">Hours note</span><input class="field-input" id="set-hours-note" type="text"></label>
+        </div>
+        <div class="admin-panel-actions" style="margin-top:16px;">
+          <button class="btn btn-primary" id="admin-save-settings-btn" type="button">Save business info</button>
+          <button class="btn btn-ghost-dark" id="admin-logout-btn" type="button">Log out</button>
+        </div>
+        <p class="form-feedback" id="admin-settings-feedback" role="status" aria-live="polite"></p>
+
+        <p class="admin-note">Note: Changes are saved in this browser (this device). To edit product names/photos/videos/categories, open <code>app.js</code> in the <code>PRODUCTS</code> list.</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/60124989298" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.11.55 4.17 1.6 5.98L0 24l6.18-1.62A11.95 11.95 0 0 0 12.02 24C18.65 24 24 18.63 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.02 21.8c-1.86 0-3.68-.5-5.27-1.45l-.38-.23-3.67.96.98-3.58-.25-.37A9.77 9.77 0 0 1 2.22 12c0-5.4 4.4-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.87A9.74 9.74 0 0 1 21.82 12c0 5.4-4.4 9.8-9.8 9.8zm5.38-7.33c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.65.15-.2.29-.75.95-.92 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.44-.87-.77-1.45-1.72-1.62-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.29.29-.48.1-.2.05-.37-.02-.52-.08-.15-.65-1.57-.9-2.15-.24-.58-.48-.5-.65-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.73-.71 1.98-1.39.24-.68.24-1.27.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg>
+  </a>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
