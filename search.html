@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Products | PS Mutiara</title>
+  <link rel="icon" href="favicon.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background:#f7f7f5; }
+    .search-page { padding-top: 110px; min-height: 100vh; }
+    .search-hero { padding: 28px 0 18px; }
+    .search-title { font-size: clamp(30px, 4vw, 48px); line-height:1.1; letter-spacing:-0.03em; margin: 8px 0 10px; color:#1d1d1f; }
+    .search-sub { color:#6e6e73; font-size:16px; line-height:1.7; }
+    .search-bar-row { margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .search-bar-row .shop-search-wrap { flex:1 1 420px; max-width: 760px; }
+    .search-meta { display:flex; justify-content:space-between; gap:16px; align-items:center; margin: 18px 0 18px; flex-wrap:wrap; }
+    .search-result-count { font-size:14px; color:#6e6e73; }
+    .search-layout { display:grid; grid-template-columns: 280px 1fr; gap:24px; align-items:start; padding-bottom: 48px; }
+    .search-filters { background:#fff; border:1px solid rgba(29,29,31,0.08); border-radius:18px; padding:20px; position:sticky; top:96px; }
+    .search-filters h3 { font-size:16px; margin:0 0 14px; }
+    .filter-group { margin-bottom:18px; }
+    .filter-group-title { font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#6e6e73; margin-bottom:10px; }
+    .filter-option { display:flex; align-items:center; gap:10px; padding:8px 0; font-size:14px; color:#3a3a3c; }
+    .search-results { min-width:0; }
+    .search-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:22px; }
+    .search-empty { background:#fff; border:1px solid rgba(29,29,31,0.08); border-radius:18px; padding:32px; color:#6e6e73; line-height:1.8; }
+    @media (max-width: 1100px) { .search-layout { grid-template-columns: 1fr; } .search-filters { position:static; } .search-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 900px) { .search-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 560px) { .search-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header scrolled">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="PS Mutiara home">
+        <img src="logo.jpeg" alt="PS Mutiara" class="brand-logo">
+      </a>
+      <nav class="main-nav" style="display:flex; position:static; background:none; border:none; box-shadow:none; padding:0; align-items:center;">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="index.html#products">Products</a>
+        <a class="nav-link" href="index.html#contact">Contact</a>
+        <a class="btn btn-ghost-dark" href="index.html#products" style="padding:10px 16px; border-radius:10px; margin-left:8px;">Back</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="search-page">
+    <div class="container search-hero">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Search</p>
+      <h1 class="search-title">Find the right product</h1>
+      <p class="search-sub" id="search-sub">Search printers, copiers, scanners, barcode scanners, and supplies.</p>
+
+      <div class="search-bar-row">
+        <form class="shop-search-wrap" id="search-page-form" action="search.html" method="get">
+          <svg class="shop-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="search-page-input" name="q" class="shop-search" type="search" placeholder="Search products..." aria-label="Search products">
+          <button type="submit" class="shop-search-btn">Search</button>
+        </form>
+        <select id="search-sort" class="shop-sort" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="container search-layout">
+      <aside class="search-filters">
+        <h3>Filters</h3>
+        <div class="filter-group">
+          <p class="filter-group-title">Category</p>
+          <label class="filter-option"><input type="radio" name="cat" value="all" checked> All</label>
+          <label class="filter-option"><input type="radio" name="cat" value="printers"> Printers</label>
+          <label class="filter-option"><input type="radio" name="cat" value="copiers"> Copiers</label>
+          <label class="filter-option"><input type="radio" name="cat" value="scanners"> Barcode & Scanners</label>
+          <label class="filter-option"><input type="radio" name="cat" value="supplies"> Ink & Toner</label>
+        </div>
+      </aside>
+
+      <section class="search-results">
+        <div class="search-meta">
+          <p class="search-result-count" id="search-result-count">0 results</p>
+          <a class="inline-link" href="index.html#products">Back to all products</a>
+        </div>
+        <div class="search-grid products-grid" id="search-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <button class="back-to-top show" id="back-to-top" type="button" aria-label="Back to top" style="opacity:1;pointer-events:auto;transform:none;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="site-data.js"></script>
+  <script>
+    const STORAGE_KEY_PRODUCTS = "psm_products";
+    const STORAGE_KEY_PRICES = "psm_prices";
+    const STORAGE_KEY_ADMIN = "psm_admin";
+    const DEFAULT_PRODUCTS = (window.SITE_DATA && window.SITE_DATA.DEFAULT_PRODUCTS) || [];
+    function loadJSON(key, fallback){ try{ const raw=localStorage.getItem(key); if(!raw) return fallback; return JSON.parse(raw);}catch{return fallback;} }
+    function loadProducts(){ const arr = loadJSON(STORAGE_KEY_PRODUCTS,null); return Array.isArray(arr)&&arr.length?arr:JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+    function loadPrices(){ const obj = loadJSON(STORAGE_KEY_PRICES,{}); return obj && typeof obj==='object'?obj:{}; }
+    function isAdmin(){ return localStorage.getItem(STORAGE_KEY_ADMIN)==='1'; }
+    function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+    function getPrice(p){ const prices=loadPrices(); if(prices[p.id]!==undefined && prices[p.id] !== '') return prices[p.id]; return p.price||''; }
+    function parsePrice(v){ if(v===null||v===undefined) return null; const s=String(v).replace(/[^0-9.]/g,''); if(!s) return null; const n=Number(s); return Number.isFinite(n)?n:null; }
+
+    const params = new URLSearchParams(location.search);
+    const input = document.getElementById('search-page-input');
+    const sortSel = document.getElementById('search-sort');
+    const grid = document.getElementById('search-grid');
+    const count = document.getElementById('search-result-count');
+    const sub = document.getElementById('search-sub');
+    let q = (params.get('q') || '').trim();
+    let cat = 'all';
+    let sortMode = 'featured';
+    input.value = q;
+
+    function render(){
+      let items = loadProducts();
+      const query = q.toLowerCase();
+      if (query) {
+        items = items.filter(p => [p.name,p.description,p.details,p.categoryLabel,p.tag,...(p.specs||[])].join(' ').toLowerCase().includes(query));
+      }
+      if (cat !== 'all') items = items.filter(p => p.category === cat);
+      if (sortMode === 'price-low' || sortMode === 'price-high') {
+        items.sort((a,b)=>{ const pa=parsePrice(getPrice(a)); const pb=parsePrice(getPrice(b)); if(pa===null&&pb===null) return 0; if(pa===null) return 1; if(pb===null) return -1; return sortMode==='price-low'?pa-pb:pb-pa; });
+      } else if (sortMode === 'name') {
+        items.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+      }
+      count.textContent = `${items.length} result${items.length===1?'':'s'}${q ? ` for "${q}"` : ''}`;
+      sub.textContent = q ? `Showing results for "${q}".` : 'Search printers, copiers, scanners, barcode scanners, and supplies.';
+      if (!items.length) {
+        grid.innerHTML = `<div class="search-empty" style="grid-column:1/-1;"><strong>No products found.</strong><br>Try another keyword, or browse all products on the homepage.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(p => {
+        const img = (p.media && p.media.find(m=>m.type==='image')?.src) || p.image || '';
+        const price = getPrice(p);
+        const hasPrice = price && String(price).trim() !== '';
+        let priceHtml = '';
+        if (isAdmin()) {
+          priceHtml = `<div class="price-block"><span class="price-label">Price</span><span class="price-value">${hasPrice?escapeHtml(price):'<span style="color:#a0a0a3;font-weight:500;">Not set</span>'}</span></div>`;
+        } else if (hasPrice) {
+          priceHtml = `<div class="price-block"><span class="price-label">Price</span><span class="price-value is-locked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>Login to view</span></div>`;
+        } else {
+          priceHtml = `<div class="price-block"></div>`;
+        }
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name||'Product')}" loading="lazy">
+              ${p.tag ? `<span class="product-tag">${escapeHtml(p.tag)}</span>` : ''}
+            </div>
+            <div class="product-body">
+              <p class="product-category">${escapeHtml(p.categoryLabel || p.category || '')}</p>
+              <h3 class="product-name">${escapeHtml(p.name || '')}</h3>
+              <p class="product-desc">${escapeHtml(p.description || '')}</p>
+              <div class="product-footer">
+                ${priceHtml}
+                <div class="product-actions"><a class="product-enquire" href="index.html#contact" style="text-decoration:none;display:inline-flex;align-items:center;">Enquire</a></div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('input[name="cat"]').forEach(r => r.addEventListener('change', (e)=>{ cat = e.target.value; render(); }));
+    sortSel.addEventListener('change', (e)=>{ sortMode = e.target.value; render(); });
+    document.getElementById('search-page-form').addEventListener('submit', (e)=>{ e.preventDefault(); q = input.value.trim(); const url = new URL(location.href); if(q) url.searchParams.set('q', q); else url.searchParams.delete('q'); history.replaceState({},'',url); render(); });
+    document.getElementById('back-to-top').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | PS Mutiara</title>
+  <link rel="icon" href="favicon.jpeg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background:#f5f5f3; font-family:'DM Sans',sans-serif; }
+    .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .login-card { width:min(100%, 480px); background:#fff; border:1px solid rgba(29,29,31,0.08); border-radius:22px; padding:32px; box-shadow:0 10px 30px rgba(0,0,0,0.04); }
+    .login-brand { font-size:20px; font-weight:700; color:#1d1d1f; margin-bottom:18px; }
+    .login-brand span { color:#a48556; }
+    .login-card h1 { font-size:32px; line-height:1.1; margin:0 0 10px; letter-spacing:-0.02em; }
+    .login-card p { color:#6e6e73; line-height:1.75; margin:0; }
+    .login-note { margin-top:14px; font-size:12px; color:#7a7a7d; line-height:1.7; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand"><img src="logo.jpeg" alt="PS Mutiara" style="height:52px;width:auto;object-fit:contain;"></div>
+      <p class="eyebrow" style="margin-bottom:10px;"><span class="eyebrow-line" aria-hidden="true"></span>Secure Access</p>
+      <h1>Admin Login</h1>
+      <p>Enter password to continue.</p>
+
+      <div style="margin-top:22px;">
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input class="field-input" type="password" id="admin-password" placeholder="Enter admin password" autocomplete="current-password">
+        </label>
+        <label style="display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; color:#555;">
+          <input type="checkbox" id="admin-remember">
+          <span>Remember me</span>
+        </label>
+        <p class="form-feedback" id="admin-login-feedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary" id="admin-login-btn" type="button" style="margin-top:10px; width:100%; justify-content:center;">Log in</button>
+      </div>
+      <p class="login-note">For security, access is limited after multiple failed attempts.</p>
+    </div>
+  </div>
+  <script>
+    const ADMIN_PASSWORD = "750613";
+    const STORAGE_KEY_ADMIN = "psm_admin";
+    const STORAGE_KEY_ATTEMPTS = "psm_admin_attempts";
+    const STORAGE_KEY_LOCK_UNTIL = "psm_admin_lock_until";
+    const MAX_ATTEMPTS = 3;
+    const LOCK_MS = 15 * 60 * 1000; // 15 minutes
+
+    function isLoggedIn() { return localStorage.getItem(STORAGE_KEY_ADMIN) === '1' || sessionStorage.getItem(STORAGE_KEY_ADMIN) === '1'; }
+    function setLoggedIn(remember) {
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY_ADMIN, '1');
+        sessionStorage.removeItem(STORAGE_KEY_ADMIN);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY_ADMIN, '1');
+        localStorage.removeItem(STORAGE_KEY_ADMIN);
+      }
+    }
+    function getAttempts() { return Number(localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '0'); }
+    function setAttempts(n) { localStorage.setItem(STORAGE_KEY_ATTEMPTS, String(n)); }
+    function getLockUntil() { return Number(localStorage.getItem(STORAGE_KEY_LOCK_UNTIL) || '0'); }
+    function setLockUntil(ts) { localStorage.setItem(STORAGE_KEY_LOCK_UNTIL, String(ts)); }
+    function clearLock() { localStorage.removeItem(STORAGE_KEY_ATTEMPTS); localStorage.removeItem(STORAGE_KEY_LOCK_UNTIL); }
+
+    const feedback = document.getElementById('admin-login-feedback');
+    const btn = document.getElementById('admin-login-btn');
+    const pw = document.getElementById('admin-password');
+
+    function showError(msg) { feedback.textContent = msg; feedback.className = 'form-feedback error'; }
+    function showInfo(msg) { feedback.textContent = msg; feedback.className = 'form-feedback'; }
+
+    function checkLock() {
+      const until = getLockUntil();
+      if (until && Date.now() < until) {
+        const mins = Math.ceil((until - Date.now()) / 60000);
+        btn.disabled = true;
+        pw.disabled = true;
+        showError(`Too many failed attempts. Try again in ${mins} minute(s).`);
+        return true;
+      }
+      if (until && Date.now() >= until) {
+        clearLock();
+      }
+      btn.disabled = false;
+      pw.disabled = false;
+      return false;
+    }
+
+    if (isLoggedIn()) {
+      window.location.replace('admin.html');
+    }
+
+    checkLock();
+    setInterval(checkLock, 15000);
+
+    btn.addEventListener('click', () => {
+      if (checkLock()) return;
+      const value = pw.value;
+      if (!value) { showError('Please enter password.'); return; }
+      if (value === ADMIN_PASSWORD) {
+        clearLock();
+        setLoggedIn(document.getElementById('admin-remember').checked);
+        window.location.replace('admin.html');
+        return;
+      }
+      const attempts = getAttempts() + 1;
+      setAttempts(attempts);
+      const remaining = MAX_ATTEMPTS - attempts;
+      if (remaining <= 0) {
+        setLockUntil(Date.now() + LOCK_MS);
+        checkLock();
+      } else {
+        showError(`Incorrect password. ${remaining} attempt(s) left.`);
+      }
+    });
+
+    pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } });
+  </script>
+</body>
+</html>
